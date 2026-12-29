@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sextuplet in the Desert #4 -- WOW — Current Entrants | WGPO</title>
+  <title>WGPO Expected Wins Calculator</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -13,10 +13,8 @@
             wgpo: {
               navy: '#1b365d',
               navyHover: '#142947',
-              slate: '#334e68',
               bg: '#f4f6f8',
-              border: '#d6dce2',
-              ice: '#edf3fa'
+              border: '#d6dce2'
             }
           },
           fontFamily: {
@@ -33,420 +31,263 @@
       background-color: #f4f6f8;
       color: #1f2937;
     }
-    /* Toggle switch styling */
-    .toggle-checkbox:checked {
-      right: 0;
+    input[type="number"]:focus,
+    textarea:focus {
+      outline: none;
       border-color: #1b365d;
-    }
-    .toggle-checkbox:checked + .toggle-label {
-      background-color: #1b365d;
-    }
-    /* Hide default number input spinners for clean stepper */
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type="number"] {
-      -moz-appearance: textfield;
-    }
-    input[type="radio"] {
-      accent-color: #1b365d;
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.14);
     }
   </style>
 </head>
-<body class="min-h-screen font-sans antialiased">
-
-  <!-- Classic WGPO Top Navigation Bar -->
-  <nav class="bg-wgpo-navy text-white shadow-sm">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-8 h-8 rounded bg-white/15 border border-white/25 flex items-center justify-center font-serif font-bold text-sm tracking-wider">
-          W
-        </div>
-        <span class="font-serif text-lg font-semibold tracking-tight">Word Game Players Organization</span>
-      </div>
-      <div class="hidden sm:flex items-center space-x-5 text-sm text-white/85">
-        <span class="hover:text-white cursor-pointer transition">Tournaments</span>
-        <span class="hover:text-white cursor-pointer transition">Ratings</span>
-        <span class="hover:text-white cursor-pointer transition">FAQ</span>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Main Content Container -->
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
-
-    <!-- Tournament Header Card -->
-    <header class="bg-white rounded-xl border border-wgpo-border shadow-sm p-5 sm:p-6">
-      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-wgpo-slate mb-1">
-            Tournament #1304
-          </p>
-          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 leading-tight">
-            Sextuplet in the Desert #4 -- WOW — Current Entrants
-          </h1>
-          <p class="mt-2 text-sm text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>Palm Springs, CA</span>
-            <span class="text-slate-300">•</span>
-            <span>12/29/2026 - WOW</span>
-            <span class="text-slate-300">•</span>
-            <span>7 games</span>
-            <span class="text-slate-300">•</span>
-            <span class="font-medium text-slate-800">10 players registered</span>
-            <span class="text-slate-300">•</span>
-            <span>Director: Dave Postal</span>
-          </p>
-        </div>
-
-        <!-- Subtle CSV Download Link Button -->
-        <button
-          id="downloadCsvBtn"
-          type="button"
-          class="inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-wgpo-navy transition cursor-pointer shrink-0"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
-          </svg>
-          Download entrants list as CSV
-        </button>
-      </div>
+<body class="min-h-screen font-sans antialiased flex items-start sm:items-center justify-center p-4 sm:p-6">
+  <!-- Main Centered Card -->
+  <main class="w-full max-w-md bg-white rounded-xl border border-wgpo-border shadow-sm overflow-hidden">
+    <!-- Classic Navy Header -->
+    <header class="bg-wgpo-navy text-white px-6 py-5">
+      <h1 class="font-serif text-2xl font-bold tracking-tight">WGPO Expected Wins Calculator</h1>
     </header>
 
-    <!-- Prominent Expected Wins Calculator Toggle Bar -->
-    <div class="bg-white rounded-xl border border-wgpo-border shadow-sm px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <button
-          id="calcToggleBtn"
-          type="button"
-          role="switch"
-          aria-checked="false"
-          class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-wgpo-navy focus:ring-offset-2"
-        >
-          <span
-            id="calcToggleKnob"
-            class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 translate-x-0"
-          ></span>
-        </button>
-        <label for="calcToggleBtn" id="calcToggleLabel" class="text-sm sm:text-base font-semibold text-wgpo-navy cursor-pointer select-none">
-          Expected wins calculator?
+    <!-- Primary Minimal Form -->
+    <div class="p-6 space-y-5">
+      <!-- Your Rating -->
+      <div>
+        <label for="playerRating" class="block text-sm font-medium text-slate-700 mb-1.5">
+          Your rating
         </label>
+        <input
+          id="playerRating"
+          type="number"
+          step="1"
+          value="1558"
+          class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-base text-slate-900 bg-white"
+        />
       </div>
 
-      <!-- Shown only when calculator mode is ON -->
+      <!-- Segmented Mode Toggle -->
+      <div class="p-1 bg-slate-100 rounded-lg border border-slate-200 grid grid-cols-2 gap-1" role="tablist" aria-label="Opponent input mode">
+        <button
+          id="modeAvgBtn"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="py-2 px-3 rounded-md text-sm font-semibold transition bg-white text-wgpo-navy shadow-sm cursor-pointer"
+        >
+          Average Rating
+        </button>
+        <button
+          id="modeListBtn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="py-2 px-3 rounded-md text-sm font-medium transition text-slate-600 hover:text-slate-900 cursor-pointer"
+        >
+          List Opponents
+        </button>
+      </div>
+
+      <!-- Mode Panel: Average Rating -->
+      <div id="avgPanel" class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="avgOppRating" class="block text-sm font-medium text-slate-700 mb-1.5">
+            Average opponent rating
+          </label>
+          <input
+            id="avgOppRating"
+            type="number"
+            step="1"
+            value="1600"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-base text-slate-900 bg-white"
+          />
+        </div>
+        <div>
+          <label for="numGames" class="block text-sm font-medium text-slate-700 mb-1.5">
+            Games
+          </label>
+          <input
+            id="numGames"
+            type="number"
+            step="1"
+            min="1"
+            value="7"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-base text-slate-900 bg-white"
+          />
+        </div>
+      </div>
+
+      <!-- Mode Panel: List Opponents -->
+      <div id="listPanel" class="hidden">
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="oppListInput" class="block text-sm font-medium text-slate-700">
+            Opponent ratings (comma or space separated)
+          </label>
+          <span id="oppCountBadge" class="text-xs font-mono text-slate-500">7 games</span>
+        </div>
+        <textarea
+          id="oppListInput"
+          rows="2"
+          placeholder="e.g. 1733, 1827, 1321, 1522"
+          class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-sm text-slate-900 bg-white resize-y"
+        >1733, 1827, 1321, 1522, 1720, 1402, 1674</textarea>
+      </div>
+
+      <!-- Prominent Go Button -->
       <button
-        id="resetGamesBtn"
+        id="goBtn"
         type="button"
-        class="hidden px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700 transition cursor-pointer"
+        class="w-full py-3 px-4 rounded-lg bg-wgpo-navy hover:bg-wgpo-navyHover active:scale-[0.99] text-white font-semibold text-base tracking-wide shadow-sm transition cursor-pointer"
       >
-        Reset games
+        Go
       </button>
+
+      <!-- Inline Error Message (graceful edge-case handling) -->
+      <div id="errorBox" class="hidden rounded-lg border border-amber-200 bg-amber-50 text-amber-800 text-xs px-3.5 py-2.5"></div>
+
+      <!-- Clean Results Display -->
+      <section id="resultsBox" class="rounded-xl border border-slate-200 bg-slate-50/70 p-5 text-center space-y-2" aria-live="polite">
+        <div class="text-xs uppercase tracking-wider font-semibold text-slate-500">Expected Wins</div>
+        <div id="resExpected" class="font-mono text-5xl font-bold text-wgpo-navy mt-1">3.04</div>
+        <div id="resSub" class="text-sm font-mono text-slate-600">43.5%</div>
+      </section>
     </div>
-
-    <!-- Sticky Summary Banner (Visible only when calculator is ON) -->
-    <section
-      id="summaryBanner"
-      class="hidden sticky top-3 z-20 bg-wgpo-navy text-white rounded-xl shadow-md border border-white/10 px-5 py-4"
-      aria-live="polite"
-    >
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div class="space-y-0.5">
-          <div class="text-xs uppercase tracking-wider text-white/70 font-semibold">
-            Selected Player
-          </div>
-          <div id="summaryPlayer" class="font-serif text-lg font-bold">
-            Select your name below
-          </div>
-          <div id="summaryGamesMeta" class="text-xs text-white/80 font-mono">
-            0 / 7 games entered
-          </div>
-        </div>
-
-        <div class="flex items-baseline sm:flex-col sm:items-end justify-between border-t sm:border-t-0 border-white/15 pt-3 sm:pt-0">
-          <div class="text-xs uppercase tracking-wider text-white/75 font-semibold">
-            Expected Wins
-          </div>
-          <div class="flex items-baseline gap-2.5">
-            <span id="summaryExpected" class="font-mono text-3xl sm:text-4xl font-bold leading-none">
-              0.00
-            </span>
-            <span id="summaryPct" class="text-sm font-mono text-white/80 hidden">
-              (0.0%)
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Entrants Table Card -->
-    <section class="bg-white rounded-xl border border-wgpo-border shadow-sm overflow-hidden">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-slate-50 border-b border-wgpo-border text-xs font-semibold uppercase tracking-wider text-slate-600">
-              <th class="calc-col hidden px-4 py-3 text-center w-16">Me</th>
-              <th class="px-4 py-3 w-16 text-center">Seed</th>
-              <th class="px-4 py-3">Player</th>
-              <th class="px-4 py-3 text-right w-28">Rating</th>
-              <th class="calc-col hidden px-4 py-3 text-center w-40">Games vs.</th>
-            </tr>
-          </thead>
-          <tbody id="entrantsTbody" class="divide-y divide-slate-200 text-sm">
-            <!-- Rows injected via JavaScript -->
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Asterisk Note -->
-    <p class="text-xs text-slate-500 px-1">
-      * Asterisk indicates an unconfirmed or provisional entrant status as listed on the WGPO tournament page.
-    </p>
   </main>
 
   <script>
     (function () {
       const C = 0.0031879;
-      const TOURNAMENT_GAMES = 7;
 
-      const entrants = [
-        { id: 1, name: 'Trip Payne', rating: 1802 },
-        { id: 2, name: 'John Karris', rating: 1776 },
-        { id: 3, name: 'Howard Pistol*', rating: 1734 },
-        { id: 4, name: 'Joel Elkins*', rating: 1715 },
-        { id: 5, name: 'Stan Miranda', rating: 1603 },
-        { id: 6, name: 'Adam Boocher*', rating: 1562 },
-        { id: 7, name: 'Dave Postal', rating: 1504 },
-        { id: 8, name: 'Naurlene Canterman', rating: 1320 },
-        { id: 9, name: 'Margie Gordon', rating: 1318 },
-        { id: 10, name: 'Megan McMahon', rating: 1122 }
-      ];
+      // State
+      let mode = 'avg'; // 'avg' | 'list'
 
-      // App state
-      let calcMode = false;
-      let selectedPlayerId = 6; // Default to Adam Boocher* (1562)
-      const gamesAgainst = {};
-      entrants.forEach((p) => { gamesAgainst[p.id] = 0; });
-
-      // DOM refs
-      const calcToggleBtn = document.getElementById('calcToggleBtn');
-      const calcToggleKnob = document.getElementById('calcToggleKnob');
-      const resetGamesBtn = document.getElementById('resetGamesBtn');
-      const summaryBanner = document.getElementById('summaryBanner');
-      const summaryPlayer = document.getElementById('summaryPlayer');
-      const summaryGamesMeta = document.getElementById('summaryGamesMeta');
-      const summaryExpected = document.getElementById('summaryExpected');
-      const summaryPct = document.getElementById('summaryPct');
-      const entrantsTbody = document.getElementById('entrantsTbody');
-      const downloadCsvBtn = document.getElementById('downloadCsvBtn');
+      // DOM elements
+      const playerRating = document.getElementById('playerRating');
+      const modeAvgBtn = document.getElementById('modeAvgBtn');
+      const modeListBtn = document.getElementById('modeListBtn');
+      const avgPanel = document.getElementById('avgPanel');
+      const listPanel = document.getElementById('listPanel');
+      const avgOppRating = document.getElementById('avgOppRating');
+      const numGames = document.getElementById('numGames');
+      const oppListInput = document.getElementById('oppListInput');
+      const oppCountBadge = document.getElementById('oppCountBadge');
+      const goBtn = document.getElementById('goBtn');
+      const errorBox = document.getElementById('errorBox');
+      const resultsBox = document.getElementById('resultsBox');
+      const resExpected = document.getElementById('resExpected');
+      const resSub = document.getElementById('resSub');
 
       function expectedScore(rp, ro) {
         return 1 - 1 / (1 + Math.exp(C * (rp - ro)));
       }
 
-      function renderTable() {
-        entrantsTbody.innerHTML = '';
-
-        entrants.forEach((player, idx) => {
-          const isMe = calcMode && player.id === selectedPlayerId;
-          const tr = document.createElement('tr');
-          tr.className = isMe
-            ? 'bg-wgpo-ice transition-colors'
-            : 'hover:bg-slate-50/80 transition-colors';
-
-          // "Me" Radio Column
-          const meTd = document.createElement('td');
-          meTd.className = `calc-col ${calcMode ? '' : 'hidden'} px-4 py-3 text-center`;
-          const radio = document.createElement('input');
-          radio.type = 'radio';
-          radio.name = 'selectedMe';
-          radio.value = String(player.id);
-          radio.checked = player.id === selectedPlayerId;
-          radio.ariaLabel = `Select ${player.name} as me`;
-          radio.className = 'w-4 h-4 cursor-pointer';
-          radio.addEventListener('change', () => {
-            selectedPlayerId = player.id;
-            gamesAgainst[player.id] = 0;
-            renderTable();
-            updateSummary();
-          });
-          meTd.appendChild(radio);
-
-          // "#" Column
-          const rankTd = document.createElement('td');
-          rankTd.className = 'px-4 py-3 text-center font-mono text-slate-500';
-          rankTd.textContent = String(idx + 1);
-
-          // "Name" Column
-          const nameTd = document.createElement('td');
-          nameTd.className = 'px-4 py-3 font-medium text-slate-900';
-          nameTd.textContent = player.name;
-          if (isMe) {
-            const badge = document.createElement('span');
-            badge.className = 'ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-wgpo-navy text-white';
-            badge.textContent = 'You';
-            nameTd.appendChild(badge);
-          }
-
-          // "Rating" Column
-          const ratingTd = document.createElement('td');
-          ratingTd.className = 'px-4 py-3 text-right font-mono text-slate-800';
-          ratingTd.textContent = String(player.rating);
-
-          // "Games vs." Stepper Column
-          const gamesTd = document.createElement('td');
-          gamesTd.className = `calc-col ${calcMode ? '' : 'hidden'} px-4 py-2.5 text-center`;
-
-          if (isMe) {
-            const dash = document.createElement('span');
-            dash.className = 'text-slate-400 font-mono';
-            dash.textContent = '—';
-            gamesTd.appendChild(dash);
-          } else {
-            const stepper = document.createElement('div');
-            stepper.className = 'inline-flex items-center rounded-lg border border-slate-300 bg-white overflow-hidden shadow-xs';
-
-            const minusBtn = document.createElement('button');
-            minusBtn.type = 'button';
-            minusBtn.textContent = '−';
-            minusBtn.ariaLabel = `Decrease games against ${player.name}`;
-            minusBtn.className = 'w-8 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-100 active:bg-slate-200 font-semibold cursor-pointer transition';
-
-            const input = document.createElement('input');
-            input.type = 'number';
-            input.min = '0';
-            input.step = '1';
-            input.value = String(gamesAgainst[player.id] || 0);
-            input.ariaLabel = `Games against ${player.name}`;
-            input.className = 'w-10 h-8 text-center font-mono text-sm text-slate-900 border-x border-slate-200 focus:outline-none focus:bg-wgpo-ice/50';
-
-            const plusBtn = document.createElement('button');
-            plusBtn.type = 'button';
-            plusBtn.textContent = '+';
-            plusBtn.ariaLabel = `Increase games against ${player.name}`;
-            plusBtn.className = 'w-8 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-100 active:bg-slate-200 font-semibold cursor-pointer transition';
-
-            const setGames = (val) => {
-              const clamped = Math.max(0, Math.floor(Number(val) || 0));
-              gamesAgainst[player.id] = clamped;
-              input.value = String(clamped);
-              updateSummary();
-            };
-
-            minusBtn.addEventListener('click', () => setGames((gamesAgainst[player.id] || 0) - 1));
-            plusBtn.addEventListener('click', () => setGames((gamesAgainst[player.id] || 0) + 1));
-            input.addEventListener('input', (e) => {
-              const raw = Math.max(0, Math.floor(Number(e.target.value) || 0));
-              gamesAgainst[player.id] = raw;
-              updateSummary();
-            });
-
-            stepper.appendChild(minusBtn);
-            stepper.appendChild(input);
-            stepper.appendChild(plusBtn);
-            gamesTd.appendChild(stepper);
-          }
-
-          tr.appendChild(meTd);
-          tr.appendChild(rankTd);
-          tr.appendChild(nameTd);
-          tr.appendChild(ratingTd);
-          tr.appendChild(gamesTd);
-
-          entrantsTbody.appendChild(tr);
-        });
-
-        // Sync header column visibility
-        document.querySelectorAll('th.calc-col').forEach((th) => {
-          th.classList.toggle('hidden', !calcMode);
-        });
+      function parseRatings(raw) {
+        if (!raw || !raw.trim()) return [];
+        return raw
+          .split(/[\s,;]+/)
+          .map(s => s.trim())
+          .filter(s => s !== '')
+          .map(s => Number(s))
+          .filter(n => Number.isFinite(n));
       }
 
-      function updateSummary() {
-        const me = entrants.find((p) => p.id === selectedPlayerId);
-        if (!me) {
-          summaryPlayer.textContent = 'Select your name below';
-          summaryGamesMeta.textContent = `0 / ${TOURNAMENT_GAMES} games entered`;
-          summaryExpected.textContent = '0.00';
-          summaryPct.classList.add('hidden');
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+      }
+
+      function clearError() {
+        errorBox.textContent = '';
+        errorBox.classList.add('hidden');
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        const isAvg = mode === 'avg';
+
+        modeAvgBtn.setAttribute('aria-selected', String(isAvg));
+        modeListBtn.setAttribute('aria-selected', String(!isAvg));
+
+        modeAvgBtn.className = isAvg
+          ? 'py-2 px-3 rounded-md text-sm font-semibold transition bg-white text-wgpo-navy shadow-sm cursor-pointer'
+          : 'py-2 px-3 rounded-md text-sm font-medium transition text-slate-600 hover:text-slate-900 cursor-pointer';
+
+        modeListBtn.className = !isAvg
+          ? 'py-2 px-3 rounded-md text-sm font-semibold transition bg-white text-wgpo-navy shadow-sm cursor-pointer'
+          : 'py-2 px-3 rounded-md text-sm font-medium transition text-slate-600 hover:text-slate-900 cursor-pointer';
+
+        avgPanel.classList.toggle('hidden', !isAvg);
+        listPanel.classList.toggle('hidden', isAvg);
+
+        calculate();
+      }
+
+      function calculate() {
+        clearError();
+
+        const rp = Number(playerRating.value);
+
+        if (!Number.isFinite(rp)) {
+          showError('Please enter a valid number for your rating.');
           return;
         }
 
-        summaryPlayer.textContent = `${me.name} (${me.rating})`;
-
-        let totalGames = 0;
         let totalExpected = 0;
+        let games = 0;
 
-        entrants.forEach((opp) => {
-          if (opp.id === me.id) return;
-          const g = gamesAgainst[opp.id] || 0;
-          if (g > 0) {
-            totalGames += g;
-            totalExpected += expectedScore(me.rating, opp.rating) * g;
+        if (mode === 'avg') {
+          const roAvg = Number(avgOppRating.value);
+          games = Math.floor(Number(numGames.value));
+
+          if (!Number.isFinite(roAvg)) {
+            showError('Please enter a valid average opponent rating.');
+            return;
+          }
+          if (!Number.isFinite(games) || games < 1) {
+            showError('Number of games must be at least 1.');
+            return;
+          }
+
+          totalExpected = expectedScore(rp, roAvg) * games;
+        } else {
+          const opps = parseRatings(oppListInput.value);
+          games = opps.length;
+          oppCountBadge.textContent = `${games} ${games === 1 ? 'game' : 'games'}`;
+
+          if (games === 0) {
+            showError('Enter at least one valid numeric opponent rating (comma or space separated).');
+            resExpected.textContent = '—';
+            resSub.textContent = '—';
+            return;
+          }
+
+          opps.forEach((ro) => {
+            totalExpected += expectedScore(rp, ro);
+          });
+        }
+
+        const pct = (totalExpected / games) * 100;
+        resExpected.textContent = totalExpected.toFixed(2);
+        resSub.textContent = `${pct.toFixed(1)}%`;
+      }
+
+      // Event listeners
+      modeAvgBtn.addEventListener('click', () => setMode('avg'));
+      modeListBtn.addEventListener('click', () => setMode('list'));
+      goBtn.addEventListener('click', () => {
+        calculate();
+        resultsBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      [playerRating, avgOppRating, numGames, oppListInput].forEach(el => {
+        el.addEventListener('input', calculate);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && el.tagName !== 'TEXTAREA') {
+            e.preventDefault();
+            calculate();
           }
         });
-
-        const diffNote = totalGames !== TOURNAMENT_GAMES && totalGames > 0
-          ? ` (tournament is ${TOURNAMENT_GAMES} games)`
-          : '';
-        summaryGamesMeta.textContent = `${totalGames} / ${TOURNAMENT_GAMES} games entered${diffNote}`;
-        summaryExpected.textContent = totalExpected.toFixed(2);
-
-        if (totalGames > 0) {
-          const pct = (totalExpected / totalGames) * 100;
-          summaryPct.textContent = `(${pct.toFixed(1)}%)`;
-          summaryPct.classList.remove('hidden');
-        } else {
-          summaryPct.classList.add('hidden');
-        }
-      }
-
-      function setCalcMode(enabled) {
-        calcMode = enabled;
-        calcToggleBtn.setAttribute('aria-checked', String(calcMode));
-        calcToggleBtn.classList.toggle('bg-wgpo-navy', calcMode);
-        calcToggleBtn.classList.toggle('bg-slate-300', !calcMode);
-        calcToggleKnob.classList.toggle('translate-x-5', calcMode);
-        calcToggleKnob.classList.toggle('translate-x-0', !calcMode);
-
-        resetGamesBtn.classList.toggle('hidden', !calcMode);
-        summaryBanner.classList.toggle('hidden', !calcMode);
-
-        renderTable();
-        updateSummary();
-      }
-
-      // Toggle click
-      calcToggleBtn.addEventListener('click', () => setCalcMode(!calcMode));
-
-      // Reset games click
-      resetGamesBtn.addEventListener('click', () => {
-        entrants.forEach((p) => { gamesAgainst[p.id] = 0; });
-        renderTable();
-        updateSummary();
       });
 
-      // Download CSV action
-      downloadCsvBtn.addEventListener('click', () => {
-        const lines = ['Seed,"Player","Rating"'];
-        entrants.forEach((p, idx) => {
-          lines.push(`${idx + 1},"${p.name}",${p.rating}`);
-        });
-        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'sextuplet-in-the-desert-4-entrants.csv';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      });
-
-      // Initial render (toggle OFF by default)
-      renderTable();
-      updateSummary();
+      // Initial calculation
+      calculate();
     })();
   </script>
 </body>
